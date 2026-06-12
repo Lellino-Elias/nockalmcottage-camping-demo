@@ -1,130 +1,112 @@
 import type { CampsiteConfig } from "../types";
 
-/**
- * Nockalm Cottage — Apartmenthaus, St. Oswald bei Bad Kleinkirchheim, Kärnten.
- * Alle Texte/Fakten belegt aus nockalmcottage.at (Stand-Scrape 2026-06):
- * Startseite (Sommer), Winter-Home, Impressum.
- * EHRLICH:
- *  - KEIN Campingplatz, sondern ein "traditionell-modernes Apartmenthaus"
- *    ("Vermietung von Ferienwohnungen", Impressum) mit 4 Apartments für 2–7 Pers.
- *    → brandKind = "Ferienapartments", keine Camping-/Stellplatz-Behauptungen.
- *  - KEIN See am Haus → `see` weggelassen (Berglage, Nockberge).
- *  - PREISE: Auf der Website (Start, Winter, Impressum) steht KEIN Preis — gebucht
- *    wird extern über bookingandmore.com. → pricesArePlaceholder = true, Werte sind
- *    realistische Platzhalter (Apartment-Niveau, kein Camping). Offen disclosed.
- *  - Bilder = ausschließlich EIGENE Cottage-Fotos in /public/campsites/nockalmcottage/.
- *    Die drei regional-touristischen Fotos der Quelle (© BRM Franz Gerdl,
- *    © KW Johannes Puch) tragen sichtbare Fremd-Wasserzeichen → NICHT verwendet.
- *    Personen-/Kinderfotos der Quelle aus Datenschutzgründen NICHT verwendet.
- *  - Auszeichnung: Booking.com Traveller Review Award 2023 (9,2/10) — auf der
- *    eigenen Seite belegt → in awards aufgenommen.
- */
 const IMG = "/campsites/nockalmcottage";
 
-export const nockalmcottage: CampsiteConfig = {
+const nockalmcottage: CampsiteConfig = {
   name: "Nockalm Cottage",
-  shortName: "Nockalm Cottage",
+  shortName: "Nockalm",
   slug: "nockalmcottage",
-  ort: "St. Oswald bei Bad Kleinkirchheim",
+  ort: "St. Oswald",
   region: "Kärnten",
-  brandKind: "Ferienapartments",
-  // Kein See am Haus — Berglage in den Nockbergen. `see` bewusst weggelassen.
+  brandKind: "Familiäres Apartmenthaus",
   regionLong: "Nockberge · Bad Kleinkirchheim · Kärnten · Österreich",
 
-  claim: "Dein Bergurlaub im Herzen der Nockberge",
-  claimEmphasis: "im Herzen der Nockberge",
-  intro:
-    "Traditionell-modernes Apartmenthaus in St. Oswald — vier topmodern ausgestattete Apartments für 2–7 Personen, Gondelbahn und die Trails der Nockberge direkt vor der Tür.",
+  heroVariant: "center",
 
-  // Logo der Quelle ist eine weiße Wortmarke auf Transparenz (auf hellem Footer
-  // unsichtbar) → kein Logo gesetzt, der Footer zeigt die saubere Wortmarke.
+  claim: "Ankommen, wo Pisten und Trails beginnen",
+  claimEmphasis: "Pisten und Trails",
+  emailDetail: "eure Lage nur 500 m von der Gondelbahn Brunnach",
+  intro:
+    "Vier topmodern ausgestattete Apartments für 2 bis 7 Personen, in sonniger Alleinlage am Ortseingang von St. Oswald — Gondelbahn, Skipisten und die Trails der Nockberge starten fast vor deiner Haustür.",
+
+  logo: { src: `${IMG}/logo.webp`, alt: "Nockalm Cottage Logo" },
 
   statement: {
-    text:
-      "Topmodern ausgestattete Apartments mit spektakulärem Blick auf die Berge — Gondelbahn, Pisten und Trails beginnen direkt vor der Tür.",
-    emphasis: "spektakulärem Blick auf die Berge",
+    text: "Morgens auf der Piste, mittags am Trail, abends auf dem Balkon mit Blick auf die Nockberge.",
+    emphasis: "Blick auf die Nockberge",
   },
 
   pillars: [
     {
-      title: "Spektakulärer Bergblick",
-      text: "Vier Apartments in verschiedenen Größen für 2–7 Personen — mit weitem Blick auf die Nockberge.",
-      image: { src: `${IMG}/bergblick-balkon.webp`, alt: "Blick vom Balkon des Nockalm Cottage über das Tal von St. Oswald" },
-    },
-    {
-      title: "Vier Jahreszeiten",
-      text: "Ski im Winter, Mountainbike und Wandern im Sommer — der alpine Wohlfühlort St. Oswald begeistert das ganze Jahr.",
-      image: { src: `${IMG}/cottage-winter-goldlicht.webp`, alt: "Nockalm Cottage im winterlichen Abendlicht, eingeschneite Berglandschaft" },
+      title: "Bergblick inklusive",
+      text: "Von Balkon und Sonnenterrasse fällt der Blick weit über die Wiesen auf das Bergpanorama der Nockberge — Geranien am Geländer und Kirchturm im Tal gibt es gratis dazu.",
+      image: { src: `${IMG}/pillar-bergblick.webp`, alt: "Balkon des Nockalm Cottage mit Geranien und Blick auf die Nockberge" },
     },
     {
       title: "Topmodern eingerichtet",
-      text: "Komplett und hochwertig ausgestattete Apartments — zum Ankommen und Wohlfühlen, auch für längere Aufenthalte.",
-      image: { src: `${IMG}/apartment-studio-modern.webp`, alt: "Helles, modern eingerichtetes Studio-Apartment im Nockalm Cottage" },
+      text: "Komplett und topmodern ausgestattete Apartments in verschiedenen Größen für 2 bis 7 Personen — mit Küchenzeile, gemütlichen Betten und 300-MBit-Glasfaser fürs Homeoffice.",
+      image: { src: `${IMG}/pillar-apartment.webp`, alt: "Helles, modern eingerichtetes Apartment im Nockalm Cottage" },
+    },
+    {
+      title: "Mittendrin im Skiort",
+      text: "Alleinlage am Ortseingang von St. Oswald: Gondelbahn und Skipisten sind wenige 100 m entfernt, und die Mountainbike-Trails der Nockberge starten direkt am Haus.",
+      image: { src: `${IMG}/pillar-lage.webp`, alt: "Luftbild: Nockalm Cottage am Ortseingang von St. Oswald in den Nockbergen" },
     },
   ],
 
   usps: [
-    "Gratis Wi-Fi · 300 MBit Glasfaser",
+    "Gondelbahn nur 500 m",
+    "Gratis WLAN & Glasfaser",
+    "Haustiere willkommen",
     "Gratis Parkplätze",
-    "Haustierfreundlich",
-    "Grillplatz & Spielplatz",
-    "4 topmoderne Apartments",
-    "Für 2–7 Personen",
-    "Gondelbahn ~500 m",
-    "Bike- & Ski-Storage",
+    "Grill- & Spielplatz",
+    "Ski-in fast bis zum Haus",
   ],
 
   trust: {
-    heading: "Worauf du dich im Nockalm Cottage verlassen kannst",
-    headingEmphasis: "verlassen",
+    heading: "Warum Gäste wiederkommen",
+    headingEmphasis: "wiederkommen",
     intro:
-      "Persönlich geführtes Apartmenthaus in exzellenter Alleinlage am Ortseingang von St. Oswald — topmodern ausgestattet, haustierfreundlich und mit Gondelbahn, Pisten und Trails direkt vor der Tür.",
+      "Begeisterte Wintersportler und Mountainbiker: die Gastgeberfamilie hat sich mit dem Nockalm Cottage einen Traum erfüllt — und teilt ihn mit jedem Gast. Bestätigt mit 9,2 von 10 beim Booking.com Traveller Review Award 2023.",
   },
 
-  // Echte, auf der eigenen Seite belegte Auszeichnung.
   awards: [
-    {
-      label: "Booking.com Traveller Review Award 2023 · 9,2 / 10",
-      image: { src: `${IMG}/award-booking-2023.png`, alt: "Booking.com Traveller Review Award 2023 für das Nockalm Cottage, 9,2 von 10" },
-    },
+    { label: "Booking.com Traveller Review Award 2023 · 9,2/10", image: { src: `${IMG}/award-booking.png`, alt: "Booking.com Traveller Review Award 2023 für das Nockalm Cottage" } },
   ],
 
-  // Sommer- wie Winter-Saison: ganzjährig geöffnetes Apartmenthaus.
-  saison: { von: "Ganzjährig", bis: "geöffnet" },
-
   hero: {
-    aerial: { src: `${IMG}/hero-cottage-tal-sommer.webp`, alt: "Luftaufnahme: Nockalm Cottage im grünen Tal von St. Oswald, umgeben von den Nockbergen" },
+    aerial: { src: `${IMG}/hero-aerial.webp`, alt: "Luftaufnahme des Nockalm Cottage vor dem Bergpanorama der Nockberge" },
+  },
+
+  breather: {
+    image: { src: `${IMG}/breather-winterabend.webp`, alt: "Nockalm Cottage im Abendrot über verschneiten Wäldern" },
+    line: "Wenn die Nockberge im Abendrot leuchten.",
   },
 
   camping: {
-    heading: "Wohnen im Nockalm Cottage",
+    heading: "Dein Zuhause auf Zeit in St. Oswald",
     intro:
-      "Vier topmodern ausgestattete Apartments in verschiedenen Größen für 2–7 Personen — in wunderschöner Alleinlage am Ortseingang von St. Oswald, mit Gondelbahn, Skipisten und den Trails der Nockberge direkt vor der Tür.",
+      "Ein traditionell-modernes Apartmenthaus in sonniger Alleinlage — mit allem, was Urlaub und Homeoffice mitten in den Bergen braucht.",
     features: [
       {
-        title: "Exzellente Alleinlage",
-        text: "Das Nockalm Cottage liegt in wunderschöner Alleinlage am Ortseingang von St. Oswald — Gondelbahn, Skipisten, Ski-Schule, Mountainbikeverleih und Restaurants sind zu Fuß erreichbar.",
-        image: { src: `${IMG}/cottage-aussen-sommer.webp`, alt: "Nockalm Cottage im Sommer, alpines Chalet vor den grünen Nockbergen" },
+        title: "Sonnige Alleinlage",
+        text: "Das Cottage liegt am Ortseingang von St. Oswald — Skischule, Mountainbikeverleih, Greißlerei und mehrere Restaurants erreichst du bequem zu Fuß.",
+        image: { src: `${IMG}/feature-lage.webp`, alt: "Nockalm Cottage in sonniger Alleinlage auf der Bergwiese" },
       },
       {
-        title: "Topmodern ausgestattet",
-        text: "Komplett und hochwertig eingerichtete Apartments mit voll ausgestatteter Küchenzeile und eigenem Bad — einfach ankommen und wohlfühlen.",
-        image: { src: `${IMG}/apartment-kueche-bad.webp`, alt: "Studio-Apartment im Nockalm Cottage mit Küchenzeile und eigenem Bad" },
+        title: "Homeoffice mit Glasfaser",
+        text: "Stabile 300-MBit-Glasfaser, Netzwerkdrucker und in den größeren Apartments ein eigener Arbeitsplatz — ideal für Workation und Langzeitaufenthalte.",
+        image: { src: `${IMG}/feature-homeoffice.webp`, alt: "Laptop am Schreibtisch mit Blick auf verschneite Tannen durch das Fenster im Nockalm Cottage" },
       },
       {
-        title: "Homeoffice & Langzeit",
-        text: "Stabile 300-MBit-Glasfaser, Netzwerk-Drucker und Arbeitsplätze in den größeren Apartments — mit attraktiven Langzeit-Tarifen von September–Dezember und März–Juli.",
-        image: { src: `${IMG}/homeoffice-sommer.webp`, alt: "Arbeitsplatz am Fenster eines Apartments im Nockalm Cottage" },
+        title: "Wohnen mit Komfort",
+        text: "Komplett und topmodern ausgestattete Apartments in verschiedenen Größen für 2 bis 7 Personen — mit Küchenzeile, viel Holz und gemütlichen Betten.",
+        image: { src: `${IMG}/feature-schlafen.webp`, alt: "Gemütliches Schlafzimmer in einem Apartment des Nockalm Cottage" },
       },
       {
-        title: "Spielplatz & Grillplatz",
-        text: "Gratis Parkplätze, Grillplatz und Spielplatz direkt am Haus — und der Vierbeiner ist herzlich willkommen.",
-        image: { src: `${IMG}/cottage-spielplatz-luft.webp`, alt: "Nockalm Cottage von oben mit Spielplatz direkt am Haus" },
+        title: "Moderne Bäder",
+        text: "Jedes Apartment hat sein eigenes, modern gefliestes Badezimmer mit ebenerdiger Dusche und Handtuchwärmer — gepflegt bis ins Detail.",
+        image: { src: `${IMG}/feature-bad.webp`, alt: "Modernes Badezimmer mit Dusche im Nockalm Cottage" },
       },
       {
-        title: "Winter direkt vom Haus",
-        text: "Die Gondelbahn Brunnach ist nur rund 500 m entfernt — retour geht es mit den Skiern fast bis zum Haus.",
-        image: { src: `${IMG}/cottage-winter-lichter.webp`, alt: "Nockalm Cottage am verschneiten Winterabend mit warmer Beleuchtung" },
+        title: "Terrasse & Grillplatz",
+        text: "Nach dem Skitag oder der Tour: Grillplatz, Terrasse und lange Abende mit Lichterketten unter dem Bergpanorama.",
+        image: { src: `${IMG}/feature-terrasse.webp`, alt: "Beleuchtete Terrasse des Nockalm Cottage an einem Winterabend" },
+      },
+      {
+        title: "Garten & Spielplatz",
+        text: "Vor dem Haus liegen Spielplatz, Sandkiste und weite Wiese — Platz zum Toben für die Kleinen, gratis Parkplätze für dich.",
+        image: { src: `${IMG}/feature-spielplatz.webp`, alt: "Nockalm Cottage mit Garten und Spielplatz von oben" },
       },
     ],
   },
@@ -132,87 +114,84 @@ export const nockalmcottage: CampsiteConfig = {
   mobilheime: {
     heading: "Die Apartments",
     intro:
-      "Das Nockalm Cottage verfügt über vier topmodern ausgestattete Apartments in verschiedenen Größen für 2 bis 7 Personen. Zwei davon im Überblick:",
+      "Individuell eingerichtete Apartments — vom Studio für zwei bis zur Ferienwohnung für die ganze Familie.",
     items: [
       {
         name: "Wiesennock",
-        kind: "Studio-Apartment · 2 Personen",
-        text: "Kleines, ebenerdiges Studio-Apartment — alles für den perfekten Urlaub zu Zweit: Doppelbett, Küchenzeile mit ausziehbarem Esstisch und ein großzügiges Badezimmer.",
+        kind: "Studio-Apartment · bis 2 Personen",
+        text: "Ein kleines, ebenerdiges Studio für den perfekten Urlaub zu zweit — mit Doppelbett, Küchenzeile samt ausziehbarem Esstisch und großzügigem Badezimmer.",
         image: { src: `${IMG}/apartment-wiesennock.webp`, alt: "Studio-Apartment Wiesennock mit Doppelbett und Küchenzeile" },
-        features: ["2 Personen", "ebenerdig", "Küchenzeile", "großes Bad"],
+        priceFrom: 89,
+        features: ["Ebenerdig", "Doppelbett", "Küchenzeile", "ca. 2 Personen"],
       },
       {
         name: "Bachmühle",
         kind: "Ferienwohnung · bis 5 Personen",
-        text: "Ebenerdige Ferienwohnung — ideal für den Urlaub alleine, zu zweit oder als Familie mit größeren Kindern: Schlafzimmer mit Doppelbett und voll ausgestattete Wohnküche, Maximalbelegung 5 Personen.",
-        image: { src: `${IMG}/apartment-bachmuehle.webp`, alt: "Ferienwohnung Bachmühle mit voll ausgestatteter Wohnküche und Esstisch" },
-        features: ["bis 5 Personen", "ebenerdig", "Wohnküche", "Schlafzimmer"],
+        text: "Ebenerdige Ferienwohnung mit zwei Schlafzimmern — ideal für Familie oder Freunde. Schlafzimmer mit Doppelbett und voll ausgestattete Wohnküche, Maximalbelegung 5 Personen.",
+        image: { src: `${IMG}/apartment-bachmuehle.webp`, alt: "Ferienwohnung Bachmühle mit Wohnküche und Essbereich" },
+        priceFrom: 139,
+        features: ["2 Schlafzimmer", "Wohnküche", "bis 5 Personen", "Ebenerdig"],
       },
     ],
   },
 
   aktivitaeten: {
-    heading: "Sommer & Winter in den Nockbergen",
+    heading: "Sommer wie Winter aktiv",
     intro:
-      "St. Oswald im Verbund mit dem Skigebiet Bad Kleinkirchheim: 24 Liftanlagen und 103 Pistenkilometer im Winter — und hunderte Kilometer Trails für Mountainbike und Wanderungen im Sommer.",
+      "Die besten Wander- und Mountainbike-Trails der Nockberge starten direkt am Haus, im Winter warten 103 Pistenkilometer und zwei Thermen.",
     items: [
       {
-        title: "Ski & Snowboard",
-        text: "Das zusammenhängende Skigebiet Bad Kleinkirchheim–St. Oswald bietet 103 km Pisten, 24 Lifte und die längsten Abfahrten Kärntens — die Skischule liegt in unmittelbarer Nähe.",
-        image: { src: `${IMG}/ski-stoswald.webp`, alt: "Skifahren auf den Pisten oberhalb von St. Oswald" },
+        title: "Ski-in, Ski-out",
+        text: "Das Skigebiet Bad Kleinkirchheim–St. Oswald bietet 103 km Pisten und 24 Lifte. Die Gondelbahn Brunnach liegt 500 m entfernt, retour geht es mit den Skiern fast bis zum Haus.",
+        image: { src: `${IMG}/aktiv-winter.webp`, alt: "Verschneite Hänge und Wälder rund um das Nockalm Cottage" },
       },
       {
-        title: "Mountainbike & Wandern",
-        text: "Die besten Trails der Nockberge starten direkt vom Haus — Herzstück ist der rund 15 km lange Flow Country Trail, der Aufstieg gelingt bequem mit der Gondelbahn.",
-        image: { src: `${IMG}/nockberge-sommer-luft.webp`, alt: "Sommerliche Bergwelt der Nockberge rund um das Nockalm Cottage" },
-      },
-      {
-        title: "Schneeschuh & Winterwandern",
-        text: "Die sanfte Topografie der Nockberge ist ideal für Schneeschuhwanderungen — eine der schönsten Routen startet mit der Gondelbahn Brunnach direkt beim Cottage.",
-        image: { src: `${IMG}/winter-schneelandschaft.webp`, alt: "Verschneite Winterlandschaft mit Bergwald rund um das Nockalm Cottage" },
+        title: "Wandern & Mountainbike",
+        text: "Hunderte Kilometer Trails der Nockberge starten direkt am Cottage. Mit der Biosphärenparkbahn Brunnach geht es hinauf auf 2.100 m — Almhütten und Kärntner Schmankerln inklusive.",
+        image: { src: `${IMG}/aktiv-berge.webp`, alt: "Bergpanorama der Nockberge rund um St. Oswald" },
       },
     ],
   },
 
   anreise: {
-    heading: "Anreise & Lage",
+    heading: "Anreise nach St. Oswald",
     modes: [
-      { title: "Mit dem Auto", text: "Wunderschöne Alleinlage am Ortseingang von St. Oswald, Rosennockstraße 16 — gratis Parkplätze direkt am Haus." },
-      { title: "Gondelbahn & Pisten", text: "Die Gondelbahn Brunnach ist rund 500 m entfernt; Skipisten, Ski-Schule und Mountainbikeverleih sind zu Fuß erreichbar." },
-      { title: "Einkaufen & Versorgung", text: "Minimarket im Ort, Supermärkte im rund 5 km entfernten Bad Kleinkirchheim; öffentlicher Verkehr in der Nähe." },
+      { title: "Mit dem Auto", text: "Über die Tauernautobahn A10 bis Spittal an der Drau, weiter über Radenthein nach Bad Kleinkirchheim und St. Oswald — kostenlose Parkplätze direkt am Haus." },
+      { title: "Mit der Bahn", text: "Bahnhof Spittal-Millstättersee an der Tauernbahn, von dort per Bus oder Transfer ins rund 25 km entfernte St. Oswald." },
+      { title: "Mit dem Flugzeug", text: "Flughafen Klagenfurt liegt rund 60 km entfernt, Salzburg etwa 130 km — beide in gut einer bis knapp zwei Autostunden erreichbar." },
     ],
   },
 
   galerie: {
-    heading: "Eindrücke vom Nockalm Cottage",
-    headingEmphasis: "Nockalm Cottage",
+    heading: "Ein Blick in die Apartments",
+    headingEmphasis: "die Apartments",
     intro:
-      "Vom verschneiten Bergpanorama bis zu den hellen, modernen Apartments — ein paar Eindrücke vom Cottage in St. Oswald.",
-    tag: "Sommer & Winter",
+      "Helle Studios, voll ausgestattete Wohnküchen und der Arbeitsplatz mit Bergblick — ein paar Eindrücke aus dem Nockalm Cottage.",
+    tag: "4 Apartments · 2–7 Personen",
+    moreCount: 12,
     images: [
-      { src: `${IMG}/cottage-winter-abendrot.webp`, alt: "Balkon des Nockalm Cottage im winterlichen Abendrot über verschneitem Bergwald" },
-      { src: `${IMG}/apartment-schlafzimmer.webp`, alt: "Gemütliches Schlafzimmer in einem Apartment des Nockalm Cottage" },
-      { src: `${IMG}/apartment-studio-hell.webp`, alt: "Helles Studio-Apartment mit Küchenzeile im Nockalm Cottage" },
-      { src: `${IMG}/homeoffice-winter.webp`, alt: "Arbeitsplatz am Fenster mit winterlichem Ausblick im Nockalm Cottage" },
+      { src: `${IMG}/gallery-apartment2.webp`, alt: "Helles Apartment mit Doppelbett und Küchenzeile im Nockalm Cottage" },
+      { src: `${IMG}/gallery-apartment3.webp`, alt: "Voll ausgestattete Küchenzeile in einem Apartment des Nockalm Cottage" },
+      { src: `${IMG}/gallery-homeoffice-winter.webp`, alt: "Modern ausgestattete Wohnküche mit Essbereich und Blick auf verschneite Berge im Nockalm Cottage" },
+      { src: `${IMG}/gallery-apartment4.webp`, alt: "Wohnbereich mit Fernseher und Küchenzeile im Nockalm Cottage" },
     ],
   },
 
   booking: {
-    heading: "Verfügbarkeit & Anfrage",
+    heading: "Sichere dir dein Apartment",
+    headingEmphasis: "dein Apartment",
     intro:
-      "Wähle Zeitraum, Apartment und Personen — wir melden uns mit deiner persönlichen Verfügbarkeit.",
+      "Wähle Apartment, Zeitraum und Personen — deine Gastgeber melden sich persönlich mit deiner Verfügbarkeit und einem fairen Angebot.",
     pricesArePlaceholder: true,
     priceNote:
-      "Richtpreise — auf der Website sind keine Preise angegeben; diese Werte sind realistische Platzhalter und noch mit dem Gastgeber zu bestätigen.",
+      "Richtpreise pro Nacht — auf der Website sind keine Preise angegeben (bitte bestätigen). Inkl. WLAN, zzgl. Ortstaxe.",
     highlight: {
-      title: "Langzeit-Tarife",
-      text: "Für längere Aufenthalte (September–Dezember & März–Juli) bietet das Nockalm Cottage attraktive Langzeit-Tarife.",
+      title: "Ski-in fast bis zum Haus",
+      text: "Die Gondelbahn Brunnach liegt nur 500 m entfernt — retour geht es mit den Skiern fast bis zur Tür.",
     },
     categories: [
-      // PLATZHALTER-Preise (Apartment-Niveau, kein Camping) — Quelle nennt keine Preise.
-      { id: "studio", label: "Studio · 2 Pers.", perNight: 95, perExtraGuest: 0 },
-      { id: "apartment", label: "Apartment · bis 5", perNight: 135, perExtraGuest: 20 },
-      { id: "familie", label: "Großes Apartment · bis 7", perNight: 185, perExtraGuest: 20 },
+      { id: "studio", label: "Studio-Apartment", perNight: 89, perExtraGuest: 15 },
+      { id: "fewo", label: "Ferienwohnung", perNight: 139, perExtraGuest: 15 },
     ],
   },
 
@@ -221,57 +200,23 @@ export const nockalmcottage: CampsiteConfig = {
     telHref: "tel:+436605262574",
     mail: "nockalmcottage@gmail.com",
     adresse: "Rosennockstraße 16 · 9546 St. Oswald · Kärnten",
-    // Explizite Koordinaten aus den Google-Maps-Links der Quelle (nicht erfunden).
     coords: { lat: 46.838908, lng: 13.765058 },
   },
 
-  languages: ["DE"],
+  languages: ["DE", "EN", "CS", "SL", "HR", "RO"],
 
   nav: [
-    {
-      label: "Cottage",
-      href: "#camping",
-      children: [
-        { label: "Lage", href: "#camping" },
-        { label: "Ausstattung", href: "#camping" },
-        { label: "Galerie", href: "#galerie" },
-      ],
-    },
-    {
-      label: "Apartments",
-      href: "#mobilheime",
-      children: [
-        { label: "Wiesennock", href: "#mobilheime" },
-        { label: "Bachmühle", href: "#mobilheime" },
-        { label: "Langzeit & Homeoffice", href: "#camping" },
-      ],
-    },
-    {
-      label: "Region",
-      href: "#aktivitaeten",
-      children: [
-        { label: "Ski & Snowboard", href: "#aktivitaeten" },
-        { label: "Bike & Wandern", href: "#aktivitaeten" },
-        { label: "Winter", href: "#aktivitaeten" },
-      ],
-    },
-    {
-      label: "Lage",
-      href: "#anreise",
-      children: [
-        { label: "Anreise", href: "#anreise" },
-        { label: "Gondelbahn", href: "#anreise" },
-        { label: "Kontakt", href: "#anreise" },
-      ],
-    },
-    {
-      label: "Preise",
-      href: "#booking",
-      children: [
-        { label: "Verfügbarkeit", href: "#booking" },
-        { label: "Anfrage", href: "#booking" },
-      ],
-    },
+    { label: "Apartments", href: "#mobilheime", children: [
+      { label: "Wiesennock", href: "#mobilheime" },
+      { label: "Bachmühle", href: "#mobilheime" },
+    ]},
+    { label: "Ausstattung", href: "#camping" },
+    { label: "Aktiv", href: "#aktivitaeten" },
+    { label: "Preise & Anreise", href: "#booking", children: [
+      { label: "Preise", href: "#booking" },
+      { label: "Anreise", href: "#anreise" },
+    ]},
+    { label: "Kontakt", href: "#kontakt" },
   ],
 };
 
